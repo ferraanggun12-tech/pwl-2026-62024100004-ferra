@@ -10,6 +10,7 @@ use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ExaminationController;
+use App\Http\Controllers\RegistrationReportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -26,7 +27,7 @@ Route::middleware('auth')->group(function () {
 
     // Dashboard dapat diakses oleh semua user yang sudah login
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
+    Route::get('/laporan/pendaftaran',[RegistrationReportController::class, 'index'])->name('laporan.pendaftaran');
     // --- HAK AKSES BERDASARKAN ROLE (RBAC) ---
 
     // Hanya Admin (Manajemen User)

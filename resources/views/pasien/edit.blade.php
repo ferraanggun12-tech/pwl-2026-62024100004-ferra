@@ -45,6 +45,31 @@
             <label>No. Telepon:</label><br>
             <input type="text" name="phone" value="{{ old('phone', $pasien->phone) }}" style="width: 100%; padding: 8px;">
         </div>
+        <div style="margin-bottom: 15px;">
+            <label>Foto Pasien Saat Ini</label>
+            <br>
+
+            @if ($pasien->photo)
+                <img src="{{ asset('storage/' . $pasien->photo) }}"
+                    width="120"
+                    height="120"
+                    style="object-fit: cover; border-radius: 5px;">
+            @else
+                <p>Belum ada foto pasien.</p>
+            @endif
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Ganti Foto Pasien</label>
+
+            <input type="file"
+                name="photo"
+                accept="image/jpeg,image/png,image/jpg">
+
+            @error('photo')
+                <div style="color:red">{{ $message }}</div>
+            @enderror
+        </div>
         
         <button type="submit" style="background-color: #ffc107; color: black; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Perbarui</button>
         <a href="{{ route('pasien.index') }}" style="margin-left: 10px; text-decoration: none; color: #6c757d;">Kembali</a>
