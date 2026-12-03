@@ -23,7 +23,7 @@ Route::middleware('guest')->group(function () {
 
 // 2. Route yang diproteksi Middleware Auth (Hanya bisa diakses setelah LOGIN)
 Route::middleware('auth')->group(function () {
-    
+
     // Dashboard dapat diakses oleh semua user yang sudah login
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -38,6 +38,12 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin,registration')->group(function () {
         Route::resource('pasien', PatientController::class);
         Route::resource('registrasi', RegistrationController::class);
+
+        // TAMBAHAN P11: aksi perubahan status (waiting -> in_progress -> completed)
+        Route::patch('/registrasi/{registration}/mulai', [RegistrationController::class, 'start'])
+            ->name('registrasi.start');
+        Route::patch('/registrasi/{registration}/selesai', [RegistrationController::class, 'complete'])
+            ->name('registrasi.complete');
     });
 
     // Dokter (Akses Pemeriksaan & Form Aksi Periksa)

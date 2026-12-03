@@ -34,4 +34,12 @@ class Registration extends Model
     {
         return $this->belongsTo(Doctor::class, 'doctor_id'); // Sesuaikan foreign key jika di database bernama doctor_id / dokter_id
     }
+
+        /**
+     * Relasi ke Model Queue (Antrean)
+     */
+    public function queue()
+    {
+        return $this->hasOne(Queue::class);
+    }
 }
